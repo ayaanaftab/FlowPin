@@ -1,0 +1,25 @@
+# Node
+node_modules/
+.env.local
+.env
+.next/
+
+# Mobile
+mobile/node_modules/
+mobile/.env
+mobile/.expo/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+
+# Desktop (Rust)
+desktop/src-tauri/target/
+desktop/node_modules/
+
+# Chrome extension has no secrets to hide, but ignore any local junk
+*.log
+.DS_Store
+
+# Vercel
+.vercel

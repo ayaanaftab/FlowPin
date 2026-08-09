@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "FlowPin - Quick Add",
+  "version": "1.0",
+  "description": "Quickly add a task to your FlowPin account from any page.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"]
+}

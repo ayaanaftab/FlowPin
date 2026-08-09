@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "FlowPin",
+    "slug": "quick-task-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#3E63DD"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "android": {
+      "package": "com.quicktaskmanager.mobile"
+    },
+    "ios": {
+      "bundleIdentifier": "com.quicktaskmanager.mobile"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "93a68cb2-5774-4a31-8652-afd05ad846c2"
+      }
+    }
+  }
+}

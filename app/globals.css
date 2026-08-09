@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #12141c; /* night-bg */
+  color: #e7e9f0; /* night-text */
+}
+
+/* Visible keyboard focus in the brand color, respecting reduced motion. */
+:focus-visible {
+  outline: 2px solid #7b93ee; /* flow-400, lighter for contrast on dark bg */
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

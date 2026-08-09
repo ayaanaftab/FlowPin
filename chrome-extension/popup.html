@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FlowPin</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <h1><span class="brand-flow">Flow</span><span class="brand-pin">Pin</span></h1>
+
+    <!-- Shown when the user isn't logged in yet -->
+    <div id="login-view" class="view">
+      <p class="subtitle">Log in to add tasks quickly</p>
+      <div id="login-error" class="error hidden"></div>
+      <input type="email" id="login-email" placeholder="Email" />
+      <input type="password" id="login-password" placeholder="Password" />
+      <button id="login-button">Log in</button>
+    </div>
+
+    <!-- Shown once logged in -->
+    <div id="add-view" class="view hidden">
+      <p class="subtitle" id="user-email"></p>
+      <div id="add-error" class="error hidden"></div>
+      <div id="add-success" class="success hidden"></div>
+      <input type="text" id="task-title" placeholder="What needs to be done?" />
+      <button id="add-button">Add Task</button>
+
+      <h2 class="section-label">Recent Tasks</h2>
+      <ul id="task-list"></ul>
+
+      <button id="logout-button" class="secondary">Log out</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
