@@ -82,7 +82,10 @@ export default function TaskSummary() {
       )}
 
       {emailStatus && (
-        <p className="mt-2 text-xs text-night-muted">{emailStatus}</p>
+        <p className="mt-2 text-xs text-night-muted">
+          {emailStatus} — check your spam folder if it doesn't show up in
+          your inbox; it's sent from a shared testing address for now.
+        </p>
       )}
 
       {emailError && (
