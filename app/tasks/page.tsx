@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "./actions";
 import TaskList from "./TaskList";
@@ -14,6 +15,16 @@ export default async function TasksPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
+  // proxy.ts already blocks unauthenticated requests to /tasks, but this is
+  // a defensive second check here too -- getUser() can occasionally return
+  // null even for a logged-in user (a session/cookie timing quirk seen on
+  // serverless deployments), and the old code used `user!.id` (a non-null
+  // assertion) which crashed the whole page in that case. A friendly
+  // redirect is a much better failure mode than a server error.
+  if (!user) {
+    redirect("/login");
+  }
+
   // Fetch only this user's tasks. RLS on the "tasks" table also enforces this
   // server-side, so even a modified query couldn't return another user's rows.
   const { data: tasks } = await supabase
@@ -26,7 +37,7 @@ export default async function TasksPage() {
       <div className="mb-6 flex items-center justify-between">
         <div>
           <Logo />
-          <p className="mt-1 text-sm text-night-muted">{user?.email}</p>
+          <p className="mt-1 text-sm text-night-muted">{user.email}</p>
         </div>
         <form action={logout}>
           <button
@@ -42,12 +53,12 @@ export default async function TasksPage() {
       <TaskSummary />
       <TaskChat />
 
-      <KanbanCanvas initialTasks={tasks ?? []} userId={user!.id} />
+      <KanbanCanvas initialTasks={tasks ?? []} userId={user.id} />
 
       <h2 className="mb-2 text-sm font-semibold font-display text-night-text">
         Task List
       </h2>
-      <TaskList initialTasks={tasks ?? []} userId={user!.id} />
+      <TaskList initialTasks={tasks ?? []} userId={user.id} />
     </div>
   );
 }
