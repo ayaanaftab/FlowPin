@@ -12,14 +12,15 @@
     "@fontsource/inter": "^5.2.8",
     "@fontsource/sora": "^5.2.8",
     "@google/genai": "^1.5.0",
-    "@supabase/ssr": "^0.5.1",
-    "resend": "^6.18.1",
-    "swagger-ui-react": "^5.32.12",
-    "@supabase/supabase-js": "^2.45.4",
     "@sentry/nextjs": "^10.69.0",
+    "@supabase/ssr": "^0.5.1",
+    "@supabase/supabase-js": "^2.45.4",
+    "@vercel/analytics": "^2.0.1",
     "next": "^16.2.11",
     "react": "^18",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "resend": "^6.18.1",
+    "swagger-ui-react": "^5.32.12"
   },
   "devDependencies": {
     "@types/node": "^20",
